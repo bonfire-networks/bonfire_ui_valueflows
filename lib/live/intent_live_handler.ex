@@ -67,6 +67,19 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
     nil
   end
 
+  # a client may only name themself as the provider or receiver, never someone else
+  defp only_self_as_agent(attrs, current_user) do
+    Enum.reduce([:provider, :provider_id, :receiver, :receiver_id], attrs, fn key, acc ->
+      case Map.fetch(acc, key) do
+        {:ok, agent} when not is_nil(agent) and agent != "" ->
+          if uid(agent) == uid(current_user), do: acc, else: Map.delete(acc, key)
+
+        _ ->
+          acc
+      end
+    end)
+  end
+
   def input_date(date) when is_binary(date) and byte_size(date) <= 10,
     do: "#{date} 00:00"
 
@@ -88,6 +101,7 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
            attrs
            # |> debug()
            |> input_to_atoms()
+           |> only_self_as_agent(current_user)
            |> maybe_put(:image_id, uid(List.first(uploaded_media)))
            |> Map.put_new(:provider, if(type == "offer", do: current_user))
            |> Map.put_new(:receiver, if(type == "need", do: current_user))
