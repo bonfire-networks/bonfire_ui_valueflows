@@ -7,13 +7,13 @@
   />
   <div class="flex-1">
     <div class="text-4xl font-semibold text-base-content opacity-80">
-      {rich(e(@resource, :name, nil) || e(@resource, :conforms_to, :name, "Unknown Resource"))}
+      {e(@resource, :name, nil) || e(@resource, :conforms_to, :name, "Unknown Resource")}
       <span :if={e(@resource, :conforms_to, :name, nil) &&
         e(@resource, :conforms_to, :name, nil) != e(@resource, :name, nil)}>
-        {rich(e(@resource, :conforms_to, :name, ""))}
+        {e(@resource, :conforms_to, :name, "")}
       </span>
     </div>
-    <div class="mt-2 prose prose-md max-w-prose dark:prose-light">{rich(e(@resource, :note, nil) || e(@resource, :conforms_to, :note, ""))}</div>
+    <div class="mt-2 prose prose-md max-w-prose dark:prose-light">{rich_untrusted(e(@resource, :note, nil) || e(@resource, :conforms_to, :note, ""))}</div>
     <div class="flex items-center mt-4 space-x-8">
       <div class="flex items-center text-base-content opacity-80">
         <svg
