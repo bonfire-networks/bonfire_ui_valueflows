@@ -14,6 +14,7 @@
     <HiddenInput name="classified_as[]" value={e(@default_tag, "")} />
 
     <Bonfire.UI.Common.InputControlsLive
+      composer_policy={@composer_policy}
       create_object_type={:process}
       to_boundaries={@to_boundaries}
       to_circles={@to_circles}

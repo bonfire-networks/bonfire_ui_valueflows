@@ -15,7 +15,7 @@
             class="leading-[16px]"
             to={path(provider(@provider, @primary_accountable, @object))}
           >
-            <span class="flex-1 text-base font-semibold link link-hover">{e(profile(provider(@provider, @primary_accountable, @object)), :name, "Anonymous")}</span>
+            <span class="flex-1 text-base font-bold link link-hover">{e(profile(provider(@provider, @primary_accountable, @object)), :name, "Anonymous")}</span>
           </LinkLive>
           <div class="flex items-center gap-1">
             <div
@@ -86,7 +86,7 @@
       <LinkLive
         to={path(character(@object, :receiver))}
         opts={"data-id": "subject_name"}
-        class="font-semibold text-primary-content-800 hover:underline"
+        class="font-bold text-primary-content-800 hover:underline"
         >
         {e(profile(receiver(@receiver, @object)), :name, "Anonymous")}
 

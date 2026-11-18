@@ -7,7 +7,7 @@
 >
   <form phx-change="Bonfire.Classify:label" phx-target={@parent} action="">
     <div class="flex items-center p-2 border-b">
-      <label for="due_date" class="flex-1 text-sm font-light text-center">labels</label>
+      <label for="due_date" class="flex-1 text-sm text-center">labels</label>
       <svg
         x-on:click="toggle_labels = false"
         class="w-6 h-6 text-base-content opacity-60 bg-transparent border-none cursor-pointer hover:text-base-content opacity-60"
@@ -50,7 +50,7 @@
                     "-400 rounded-sm hover:border-" <>
                     e(label, :color, "gray") <> "-600 hover:border-l-4"
                 }>
-                  <h3 class="text-sm font-semibold text-white">
+                  <h3 class="text-sm font-bold text-white">
                     {e(label, :name, e(label, :profile, :name, "Label"))}
                   </h3>
                 </div>
@@ -82,7 +82,7 @@
                     "-400 rounded-sm hover:border-" <>
                     e(label, :color, "gray") <> "-600 hover:border-l-4"
                 }>
-                  <h3 class="text-sm font-semibold text-white">
+                  <h3 class="text-sm font-bold text-white">
                     {e(label, :name, e(label, :profile, :name, "Label"))}
                   </h3>
                 </div>

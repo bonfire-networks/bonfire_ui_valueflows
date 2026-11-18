@@ -2,7 +2,7 @@
   <%= form_for @changeset, "#", [phx_submit: "submit_value_calculation", phx_change: "validate_value_calculation", phx_target: @myself], fn f -> %>
     <div id="value_calculation" class="mt-6 mb-8">
       <div class="p-3">
-        <h3 class="mb-4 text-2xl font-semibold text-base-content opacity-80 ">
+        <h3 class="mb-4 text-2xl font-bold text-base-content opacity-80 ">
           Create a new value calculation
         </h3>
         <div>
@@ -107,13 +107,13 @@
   <% end %>
 
   <div class="p-3 border-t divide-y divide-gray-200 ">
-    <h3 class="mb-3 text-xs font-semibold tracking-wider text-base-content opacity-70 uppercase">
+    <h3 class="mb-3 text-xs font-medium tracking-wider text-base-content opacity-70 uppercase">
       All value calculations
     </h3>
     <%= for x <- @all_value_calculations do %>
       <div class="flex items-center p-3 -mx-3">
         <div>
-          <h4 class="text-lg font-semibold text-base-content opacity-70">
+          <h4 class="text-lg font-bold text-base-content opacity-70">
             {e(x, :name, nil)}
           </h4>
           <p class="text-base italic text-base-content opacity-60">{e(x, :note, nil)}</p>

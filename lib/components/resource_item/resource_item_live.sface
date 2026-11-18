@@ -60,7 +60,7 @@
               clip-rule="evenodd"
             />
           </svg>
-          <span class="ml-2 text-sm font-light text-base-content opacity-70">{DatesTimes.date_from_now(@resource)}</span>
+          <span class="ml-2 text-sm text-base-content opacity-70">{DatesTimes.date_from_now(@resource)}</span>
         </div>
       </div>
     </div>

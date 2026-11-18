@@ -7,7 +7,7 @@
   @keydown.escape.stop="open_select_economic_event = false"
 >
   <div class="px-2 mt-4">
-    <div class="mb-2 text-xs font-semibold uppercase">
+    <div class="mb-2 text-xs font-medium uppercase">
       {l("Do you want to perform an action")}
       <span :if={e(@resource, :id, nil)}>
         {l("on this resource")}

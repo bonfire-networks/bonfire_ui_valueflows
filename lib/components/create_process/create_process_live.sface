@@ -22,6 +22,7 @@
       <input name="redirect_after" value={e(@process_url, path(ValueFlows.Process))} type="hidden">
 
       <Bonfire.UI.Common.InputControlsLive
+        composer_policy={@composer_policy}
         create_object_type={:process}
         to_boundaries={@to_boundaries}
         to_circles={@to_circles}

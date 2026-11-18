@@ -10,6 +10,7 @@ defmodule Bonfire.UI.ValueFlows.CreateProcessLive do
 
   prop to_boundaries, :any, default: nil
   prop open_boundaries, :boolean, default: false
+  prop composer_policy, :map, default: nil
 
   @behaviour Bonfire.UI.Common.SmartInputModule
   def smart_input_module, do: [:process, ValueFlows.Process]

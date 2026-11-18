@@ -33,13 +33,13 @@
     <% end %>
   </div>
   <div class="p-3 border-t divide-y divide-gray-200 ">
-    <h3 class="mb-3 text-xs font-semibold tracking-wider text-base-content opacity-70 uppercase">
+    <h3 class="mb-3 text-xs font-medium tracking-wider text-base-content opacity-70 uppercase">
       All units
     </h3>
     <%= for x <- @all_units do %>
       <div class="flex items-center p-3 -mx-3">
         <div>
-          <h4 class="text-base font-semibold text-indigo-500">Label: {e(x, :label, nil)}</h4>
+          <h4 class="text-base font-bold text-indigo-500">Label: {e(x, :label, nil)}</h4>
           <p class="text-base text-base-content opacity-60">Symbol: {e(x, :symbol, nil)}</p>
         </div>
       </div>

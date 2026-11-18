@@ -5,7 +5,7 @@
     style={"background-image: url('#{URI.encode(Media.image_url(@object.image))}')"}
   />
   <div class="px-2">
-    <div class="text-primary-content-700 text-base font-semibold">
+    <div class="text-primary-content-700 text-base font-bold">
       <LinkLive to={~p"/resource/" <> @object.id}>
         {@object.name}
       </LinkLive>

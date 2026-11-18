@@ -21,7 +21,7 @@
         />
         {!-- <LinkPatchLive to={if @process_url, do: e(@process_url, "/list/") <> e(@object, :id, ""), else: path(@object)}> --}
         <LinkLive to={~p"/coordination/list/" <> e(@object, :id, "")}>
-          <div class="text-base font-semibold text-base-content hover:underline">{e(@object, :name, nil)}</div>
+          <div class="text-base font-bold text-base-content hover:underline">{e(@object, :name, nil)}</div>
         </LinkLive>
       </div>
 

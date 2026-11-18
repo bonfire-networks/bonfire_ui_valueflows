@@ -14,6 +14,7 @@ defmodule Bonfire.UI.ValueFlows.CreateIntentLive do
 
   prop to_boundaries, :any, default: nil
   prop open_boundaries, :boolean, default: false
+  prop composer_policy, :map, default: nil
 
   @behaviour Bonfire.UI.Common.SmartInputModule
   def smart_input_module, do: [:intent, :offer, :need, ValueFlows.Planning.Intent]

@@ -6,7 +6,7 @@
       "\")"}
   />
   <div class="flex-1">
-    <div class="text-4xl font-semibold text-base-content opacity-80">
+    <div class="text-4xl font-bold text-base-content opacity-80">
       {rich(e(@resource, :name, nil) || e(@resource, :conforms_to, :name, "Unknown Resource"))}
       <span :if={e(@resource, :conforms_to, :name, nil) &&
         e(@resource, :conforms_to, :name, nil) != e(@resource, :name, nil)}>
@@ -63,7 +63,7 @@
 <div class="flex p-3 m-4 space-x-8 border border-primary border-opacity-50 rounded-sm">
   <div :if={e(@resource, :primary_accountable, :name, nil)} class="">
     <div class="flex items-center justify-between mb-2">
-      <span class="block text-sm font-semibold tracking-wide text-base-content opacity-60">{l("Assigned to")}</span>
+      <span class="block text-sm font-medium tracking-wide text-base-content opacity-60">{l("Assigned to")}</span>
     </div>
     <div class="flex items-center mt-3">
       <Bonfire.UI.Common.AvatarLive
@@ -82,7 +82,7 @@
   </div>
   <div :if={e(@resource, :current_location, :name, nil)} class="">
     <div class="flex items-center justify-between mb-2">
-      <span class="block text-sm font-semibold tracking-wide text-base-content opacity-60">{l("Current location")}</span>
+      <span class="block text-sm font-medium tracking-wide text-base-content opacity-60">{l("Current location")}</span>
     </div>
     <div class="p-2 bg-base-100 rounded">
       <div class="text-sm text-base-content opacity-80 font-regular">{e(@resource, :current_location, :name, "")}</div>
