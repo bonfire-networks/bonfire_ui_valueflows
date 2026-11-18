@@ -38,6 +38,6 @@
   </div>
 
   <div class="pl-3 mb-2 prose-sm prose border-l-4 border-primary-400 max-w-prose">
-    {rich(e(@object, :note, ""))}
+    {rich_untrusted(e(@object, :note, ""))}
   </div>
 </div>

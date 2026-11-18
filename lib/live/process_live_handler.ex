@@ -51,9 +51,10 @@ defmodule ValueFlows.Process.LiveHandler do
   end
 
   def do_update(id, attrs, socket) do
-    # TODO: check permissions
+    current_user = current_user_required!(socket)
+
     with {:ok, process} <- Processes.one(id: id),
-         {:ok, process} <- Processes.update(process, attrs) do
+         {:ok, process} <- Processes.update(process, attrs, current_user: current_user) do
       # debug(intent)
 
       redir =
@@ -64,6 +65,12 @@ defmodule ValueFlows.Process.LiveHandler do
         end
 
       {:noreply, redirect_to(socket, redir)}
+    else
+      {:error, :not_permitted} ->
+        {:noreply, assign_error(socket, l("You do not have permission to change this process"))}
+
+      other ->
+        other
     end
   end
 end

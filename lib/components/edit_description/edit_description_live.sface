@@ -14,7 +14,7 @@
     </button>
   </div>
   <div x-show="!toggle_edit_description" class="ml-[2.5rem] mt-1.5 prose prose-valueflows prose-sm">
-    {markdown(e(@item, :note, nil))}
+    {rich_untrusted(e(@item, :note, nil))}
   </div>
   <div
     :if={@is_editable? && not is_nil(current_user_id(@__context__))}
