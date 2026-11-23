@@ -7,7 +7,7 @@
   />
   <div class="flex-1">
     <div class="text-4xl font-bold text-base-content opacity-80">
-      {rich(e(@resource, :name, nil) || e(@resource, :conforms_to, :name, "Unknown Resource"))}
+      {e(@resource, :name, nil) || e(@resource, :conforms_to, :name, "Unknown Resource")}
       <span :if={e(@resource, :conforms_to, :name, nil) &&
         e(@resource, :conforms_to, :name, nil) != e(@resource, :name, nil)}>
         {e(@resource, :conforms_to, :name, "")}
