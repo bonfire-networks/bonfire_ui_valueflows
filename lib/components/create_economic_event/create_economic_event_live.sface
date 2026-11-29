@@ -11,27 +11,27 @@
   <div data-id="create_event_title" class="flex items-center p-3 pb-6 border-b">
     <div :if={@action == "produce"} class="flex-1 p-2 pb-0">
       <div class="text-base text-base-content opacity-80">{l("Produce a resource")}</div>
-      <div class="mt-1 text-sm text-base-content opacity-60 font-regular">{l("Specify the resource you want to produce")}</div>
+      <div class="mt-1 text-sm text-base-content opacity-60 font-normal">{l("Specify the resource you want to produce")}</div>
     </div>
     <div :if={@action == "raise"} class="flex-1 p-2 pb-0">
       <div class="text-base text-base-content opacity-80">{l("Add a resource to inventory")}</div>
-      <div class="mt-1 text-sm text-base-content opacity-60 font-regular">{l("Specify the resource you want to add")}</div>
+      <div class="mt-1 text-sm text-base-content opacity-60 font-normal">{l("Specify the resource you want to add")}</div>
     </div>
     <div :if={@action == "transfer"} class="flex-1 p-2 pb-0">
       <div class="text-base text-base-content opacity-80">{l("Transfer a resource")}</div>
-      <div class="mt-1 text-sm text-base-content opacity-60 font-regular">{l("Indicate which resource you want to transfer to another user")}</div>
+      <div class="mt-1 text-sm text-base-content opacity-60 font-normal">{l("Indicate which resource you want to transfer to another user")}</div>
     </div>
     <div :if={@action == "use"} class="flex-1 p-2 pb-0">
       <div class="text-base text-base-content opacity-80">{l("Use a resource")}</div>
-      <div class="mt-1 text-sm text-base-content opacity-60 font-regular">{l("Indicate which resource you want to use")}</div>
+      <div class="mt-1 text-sm text-base-content opacity-60 font-normal">{l("Indicate which resource you want to use")}</div>
     </div>
     <div :if={@action == "consume"} class="flex-1 p-2 pb-0">
       <div class="text-base text-base-content opacity-80">{l("Consume a resource")}</div>
-      <div class="mt-1 text-sm text-base-content opacity-60 font-regular">{l("Indicate which resource you want to consume")}</div>
+      <div class="mt-1 text-sm text-base-content opacity-60 font-normal">{l("Indicate which resource you want to consume")}</div>
     </div>
     <div :if={@action == "lower"} class="flex-1 p-2 pb-0">
       <div class="text-base text-base-content opacity-80">{l("Remove a resource from iventory")}</div>
-      <div class="mt-1 text-sm text-base-content opacity-60 font-regular">{l("Indicate which resource you want to lower")}</div>
+      <div class="mt-1 text-sm text-base-content opacity-60 font-normal">{l("Indicate which resource you want to lower")}</div>
     </div>
 
     <svg
@@ -124,7 +124,7 @@
           >
             <TextArea
               placeholder="Add an optional resource description"
-              class="flex-1 h-20 text-sm textarea border-none font-regular placeholder-opacity-60"
+              class="flex-1 h-20 text-sm textarea border-none font-normal placeholder-opacity-60"
             />
           </Field>
         </div>
@@ -202,7 +202,7 @@
         <label class="block text-sm text-base-content">{l("Add an optional note about the event")}</label>
         <TextArea
           placeholder="Add an optional message for the transfer"
-          class="flex-1 h-20 mt-1 text-sm textarea border-none font-regular placeholder-opacity-60"
+          class="flex-1 h-20 mt-1 text-sm textarea border-none font-normal placeholder-opacity-60"
         />
       </Field>
     </div>

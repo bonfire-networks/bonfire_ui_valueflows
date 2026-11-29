@@ -16,7 +16,7 @@
     x-bind:aria-expanded="open"
     aria-expanded="true"
     type="button"
-    class="h-9 ml-3 flex items-center place-content-center  hover:bg-blueGray-400 cursor-pointer -mr-2.5 px-2 rounded-r"
+    class="h-9 ml-3 flex items-center place-content-center  hover:bg-fill cursor-pointer -mr-2.5 px-2 rounded-r"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"

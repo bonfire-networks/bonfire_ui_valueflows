@@ -2,7 +2,7 @@
   <div class="flex items-center py-1 rounded cursor-pointer group">
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      class="w-4 h-4 mr-2 text-primary-content-500"
+      class="w-4 h-4 mr-2 text-muted"
       viewBox="0 0 20 20"
       fill="currentColor"
     >
@@ -13,7 +13,7 @@
         clip-rule="evenodd"
       />
     </svg>
-    <span class="text-xs font-normal text-primary-content-500">
+    <span class="text-xs font-normal text-muted">
       {l("View resource")}
     </span>
   </div>

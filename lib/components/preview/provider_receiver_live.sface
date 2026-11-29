@@ -57,7 +57,7 @@
 
     {!-- <div class="flex items-center">
 
-      <span class="text-xs text-primary-content-500">
+      <span class="text-xs text-muted">
         <LinkLive to={@permalink}>
           <span :if={@experienced_as != "created"} class="capitalize">{@experienced_as}</span>
 
@@ -81,12 +81,12 @@
     <div
       :if={receiver(@receiver, @object) |> dump &&
         receiver(@receiver, @object) != provider(@provider, @primary_accountable, @object)}
-      class="flex items-center text-sm text-primary-content-700 vf_receiver"
+      class="flex items-center text-sm text-base-content vf_receiver"
       >
       <LinkLive
         to={path(character(@object, :receiver))}
         opts={"data-id": "subject_name"}
-        class="font-bold text-primary-content-800 hover:underline"
+        class="font-bold text-base-content hover:underline"
         >
         {e(profile(receiver(@receiver, @object)), :name, "Anonymous")}
 

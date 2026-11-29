@@ -3,8 +3,8 @@
     <span class="block text-sm font-medium tracking-wide text-base-content opacity-60">{l("Location")}</span>
   </div>
   <div class="p-2 bg-base-100 rounded">
-    <div class="text-sm text-base-content opacity-80 font-regular">{e(@location, :name, "")}</div>
-    <div class="text-sm text-base-content opacity-60  font-regular">{if e(@location, :name, "") != e(@location, :mappable_address, ""),
+    <div class="text-sm text-base-content opacity-80 font-normal">{e(@location, :name, "")}</div>
+    <div class="text-sm text-base-content opacity-60  font-normal">{if e(@location, :name, "") != e(@location, :mappable_address, ""),
         do: e(@location, :mappable_address, "")}</div>
   </div>
 </div>

@@ -15,7 +15,7 @@
     <div class="ml-2">
       <LinkLive
         to={path(@primary_accountable)}
-        class="text-sm text-base-content opacity-80  font-regular"
+        class="text-sm text-base-content opacity-80  font-normal"
       >
         {e(@primary_accountable, :name, "")}</LinkLive>
     </div>

@@ -5,17 +5,17 @@
     style={"background-image: url('#{URI.encode(Media.image_url(@object.image))}')"}
   />
   <div class="px-2">
-    <div class="text-primary-content-700 text-base font-bold">
+    <div class="text-base-content text-base font-bold">
       <LinkLive to={~p"/resource/" <> @object.id}>
         {@object.name}
       </LinkLive>
     </div>
-    <div class="text-primary-content-800 text-sm font-regular">{@object.note}</div>
+    <div class="text-base-content text-sm font-normal">{@object.note}</div>
     <div class="items-center flex space-x-4">
       <div
         :if={e(@object, :accounting_quantity, :has_numerical_value, nil) ||
           e(@object, :onhand_quantity, :has_numerical_value, nil)}
-        class="flex items-center space-x-1 mt-2 text-primary-content-600 text-sm"
+        class="flex items-center space-x-1 mt-2 text-muted text-sm"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
           <path d="M4 3a2 2 0 100 4h12a2 2 0 100-4H4z" />
@@ -39,7 +39,7 @@
 
       <div
         :if={e(@object, :current_location, nil)}
-        class="flex items-center space-x-1 mt-2 text-primary-content-600 text-sm"
+        class="flex items-center space-x-1 mt-2 text-muted text-sm"
       >
         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
           <path

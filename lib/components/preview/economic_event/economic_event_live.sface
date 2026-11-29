@@ -1,5 +1,5 @@
 <div>
-  <div class="mt-3 mb-3 text-sm text-primary-content-800">
+  <div class="mt-3 mb-3 text-sm text-base-content">
     <span class="capitalize">{Bonfire.Social.Activities.experience_display(@experienced_as, %{object: @object})}</span>
 
     <LinkLive to={path(

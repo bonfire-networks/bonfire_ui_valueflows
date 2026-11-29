@@ -10,7 +10,7 @@
       <div class="text-lg font-medium text-base-content opacity-80">{e(@resource, :name, "Unknown Resource")}</div>
       <div
         :if={String.length(e(@resource, :note, "")) > 0}
-        class="mt-0 text-sm text-base-content opacity-60 font-regular"
+        class="mt-0 text-sm text-base-content opacity-60 font-normal"
       >{e(@resource, :note, "")}</div>
       <div class="flex items-center mt-1">
         <svg
@@ -45,7 +45,7 @@
               clip-rule="evenodd"
             />
           </svg>
-          <span class="ml-2 text-sm text-base-content opacity-70  font-regular">{e(@resource, :current_location, :name, "")}</span>
+          <span class="ml-2 text-sm text-base-content opacity-70  font-normal">{e(@resource, :current_location, :name, "")}</span>
         </div>
         <div class="flex items-center">
           <svg

@@ -1,5 +1,5 @@
 <div class="p-3 border-b ">
-  <h4 class="text-base font-medium text-blueGray-700">What are you looking for?</h4>
+  <h4 class="text-base font-medium text-base-content">What are you looking for?</h4>
 </div>
 <div class="grid h-40 place-content-center">
   <div class="flex items-center px-3 py-2 rounded ">
@@ -54,7 +54,7 @@
     <!-- SHOW LOCATION -->
     <%= if Map.get(@at_location, :id) do %>
       <div class="mb-3">
-        <h4 class="mb-1 text-xs font-medium uppercase text-blueGray-500">Location</h4>
+        <h4 class="mb-1 text-xs font-medium uppercase text-muted">Location</h4>
         <div class="flex items-center">
           <span class="inline-flex items-center px-3 py-1 text-sm font-medium text-base-content opacity-80 rounded ">
             {Map.get(@at_location, :name)}
@@ -82,7 +82,7 @@
     <!-- SHOW DUE DATE -->
     <%= if  @due_date != "" do %>
       <div class="mb-3">
-        <h4 class="mb-1 text-xs font-medium uppercase text-blueGray-500">Due date</h4>
+        <h4 class="mb-1 text-xs font-medium uppercase text-muted">Due date</h4>
         <div class="flex items-center">
           <span class="inline-flex items-center px-3 py-1 text-sm font-medium text-base-content opacity-80 rounded ">
             {@due_date}
@@ -110,7 +110,7 @@
 </div>
 <%= if Map.get(@milestone, :id) do %>
   <div class="mb-3">
-    <h4 class="mb-1 text-xs font-medium uppercase text-blueGray-500">Milestone</h4>
+    <h4 class="mb-1 text-xs font-medium uppercase text-muted">Milestone</h4>
     <div class="flex items-center">
       <span class="inline-flex items-center px-3 py-1 text-sm font-medium text-base-content opacity-80 rounded ">
         {@milestone.name}
@@ -259,7 +259,7 @@
     </div>
   </form>
   <div class="w-64 ml-3">
-    <h4 class="mb-1 text-xs font-medium uppercase text-blueGray-500">Add to the proposal</h4>
+    <h4 class="mb-1 text-xs font-medium uppercase text-muted">Add to the proposal</h4>
     <nav class="space-y-2" aria-label="Sidebar">
       <div
         x-data="{toggle_due_date: false}"
