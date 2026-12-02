@@ -25,10 +25,20 @@
             clip-rule="evenodd"
           />
         </svg>
-        <span :if={e(@object, :onhand_quantity, :has_numerical_value, nil)}>{e(@object, :onhand_quantity, :has_numerical_value, "unknown quantity")} {e(@object, :onhand_quantity, :unit, :label, e(@object, :onhand_quantity, :has_unit, :label, ""))}</span>
+        <span :if={e(@object, :onhand_quantity, :has_numerical_value, nil)}>{Bonfire.Quantify.Measure.display_value(e(@object, :onhand_quantity, :has_numerical_value, nil)) ||
+            "unknown quantity"} {e(@object, :onhand_quantity, :unit, :label, e(@object, :onhand_quantity, :has_unit, :label, ""))}</span>
         <span :if={e(@object, :accounting_quantity, :has_numerical_value, nil) &&
-          e(@object, :accounting_quantity, :has_numerical_value, nil) !=
-            e(@object, :onhand_quantity, :has_numerical_value, nil)}>{e(@object, :accounting_quantity, :has_numerical_value, "unknown quantity")} {e(
+          !(e(@object, :onhand_quantity, :has_numerical_value, nil) &&
+              Decimal.equal?(
+                Bonfire.Quantify.Measure.to_decimal(
+                  e(@object, :accounting_quantity, :has_numerical_value, nil)
+                ),
+                Bonfire.Quantify.Measure.to_decimal(
+                  e(@object, :onhand_quantity, :has_numerical_value, nil)
+                )
+              ))}>{Bonfire.Quantify.Measure.display_value(
+            e(@object, :accounting_quantity, :has_numerical_value, nil)
+          ) || "unknown quantity"} {e(
             @object,
             :accounting_quantity,
             :unit,

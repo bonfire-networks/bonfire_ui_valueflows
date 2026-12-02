@@ -13,14 +13,16 @@
         )
       )
     )}>
-      <span :if={e(@object, :resource_quantity, nil)}>{e(@object, :resource_quantity, :has_numerical_value, "unknown quantity")} {e(
+      <span :if={e(@object, :resource_quantity, nil)}>{Bonfire.Quantify.Measure.display_value(e(@object, :resource_quantity, :has_numerical_value, nil)) ||
+          "unknown quantity"} {e(
           @object,
           :resource_quantity,
           :unit,
           :label,
           e(@object, :resource_quantity, :has_unit, :label, "")
         )}</span>
-      <span :if={e(@object, :effort_quantity, nil)}>{e(@object, :effort_quantity, :has_numerical_value, "unknown quantity")} {e(@object, :effort_quantity, :unit, :label, e(@object, :effort_quantity, :has_unit, :label, ""))}</span>
+      <span :if={e(@object, :effort_quantity, nil)}>{Bonfire.Quantify.Measure.display_value(e(@object, :effort_quantity, :has_numerical_value, nil)) ||
+          "unknown quantity"} {e(@object, :effort_quantity, :unit, :label, e(@object, :effort_quantity, :has_unit, :label, ""))}</span>
     </LinkLive>
 
     <span :if={e(@object, :resource_quantity, nil) || e(@object, :effort_quantity, nil)}>of</span>
