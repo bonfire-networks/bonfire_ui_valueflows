@@ -5,7 +5,7 @@ defmodule Bonfire.UI.ValueFlows.CreateEconomicEventLive.LiveHandler do
 
   def handle_event(
         "autocomplete" = action,
-        %{"autocomplete_resource_conforms_to" => search} = attrs,
+        %{"autocomplete_resource_conforms_to" => search},
         socket
       )
       when is_binary(search) and byte_size(search) > 0 do
@@ -14,7 +14,7 @@ defmodule Bonfire.UI.ValueFlows.CreateEconomicEventLive.LiveHandler do
 
   def handle_event(
         "autocomplete" = action,
-        %{"autocomplete_resource_inventoried_as" => search} = attrs,
+        %{"autocomplete_resource_inventoried_as" => search},
         socket
       )
       when is_binary(search) and byte_size(search) > 0 do
@@ -23,14 +23,14 @@ defmodule Bonfire.UI.ValueFlows.CreateEconomicEventLive.LiveHandler do
 
   def handle_event(
         "autocomplete" = action,
-        %{"autocomplete_at_location" => search} = attrs,
+        %{"autocomplete_at_location" => search},
         socket
       )
       when is_binary(search) and byte_size(search) > 0 do
     Bonfire.Geolocate.LiveHandler.handle_event(action, search, socket)
   end
 
-  def handle_event("autocomplete" = action, %{"autocomplete_receiver" => search} = attrs, socket)
+  def handle_event("autocomplete" = action, %{"autocomplete_receiver" => search}, socket)
       when is_binary(search) and byte_size(search) > 0 do
     Bonfire.Me.Users.LiveHandler.handle_event(action, search, socket)
   end

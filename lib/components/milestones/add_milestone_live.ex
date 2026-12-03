@@ -2,8 +2,6 @@ defmodule Bonfire.UI.ValueFlows.AddMilestoneLive do
   use Bonfire.UI.Common.Web, :live_component
   use AbsintheClient, schema: Bonfire.API.GraphQL.Schema, action: [mode: :internal]
 
-  alias Bonfire.UI.ValueFlows.CreateMilestoneLive
-
   def handle_event("milestone_clear", _, socket) do
     assigns = [
       milestone: ""

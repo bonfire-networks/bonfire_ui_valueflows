@@ -2,9 +2,6 @@ defmodule Bonfire.UI.ValueFlows.IntentCreateActivityFieldsLive do
   use Bonfire.UI.Common.Web, :live_component
   alias ValueFlows.Planning.Intent.Intents
   alias Bonfire.UI.ValueFlows.AddLocationLive
-  alias Bonfire.UI.ValueFlows.CreateLabelLive
-  alias Bonfire.UI.ValueFlows.AddLabelLive
-  alias Bonfire.UI.ValueFlows.AddMilestoneLive
 
   alias Bonfire.Geolocate.Geolocations
   use AbsintheClient, schema: Bonfire.API.GraphQL.Schema, action: [mode: :internal]

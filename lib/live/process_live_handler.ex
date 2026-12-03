@@ -14,7 +14,7 @@ defmodule ValueFlows.Process.LiveHandler do
            |> Map.merge(e(attrs, "process", %{}))
            |> input_to_atoms()
            |> Processes.prepare_attrs(),
-         %{valid?: true} = cs <- changeset(obj_attrs),
+         %{valid?: true} <- changeset(obj_attrs),
          {:ok, process} <- Processes.create(current_user_required!(socket), obj_attrs) do
       debug(process)
 
@@ -40,12 +40,12 @@ defmodule ValueFlows.Process.LiveHandler do
     )
   end
 
-  def handle_event("status:finished", %{"id" => id} = attrs, socket) do
+  def handle_event("status:finished", %{"id" => id}, socket) do
     # TODO: record by who
     do_update(id, %{finished: true}, socket)
   end
 
-  def handle_event("status:unfinished", %{"id" => id} = attrs, socket) do
+  def handle_event("status:unfinished", %{"id" => id}, socket) do
     # TODO: record by who
     do_update(id, %{finished: false}, socket)
   end

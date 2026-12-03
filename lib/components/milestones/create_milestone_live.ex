@@ -5,7 +5,7 @@ defmodule Bonfire.UI.ValueFlows.CreateMilestoneLive do
 
   def handle_event(
         "create_milestone",
-        %{"name" => name, "note" => note, "due_date" => due_date},
+        %{"name" => name, "note" => note, "due_date" => _due_date},
         socket
       ) do
     user = current_user_required!(socket)

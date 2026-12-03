@@ -2,7 +2,6 @@ defmodule Bonfire.UI.ValueFlows.CreateResourceSpecForm do
   import Ecto.Changeset
   import Bonfire.UI.ValueFlows.Integration
   alias ValueFlows.Knowledge.ResourceSpecification.ResourceSpecifications
-  alias ValueFlows.Knowledge.ResourceSpecification.ResourceSpecification
   alias Bonfire.Common.Utils
 
   defstruct [:label, :symbol]

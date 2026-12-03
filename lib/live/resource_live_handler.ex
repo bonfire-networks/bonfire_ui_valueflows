@@ -1,7 +1,6 @@
 defmodule ValueFlows.EconomicResource.LiveHandler do
   use Bonfire.UI.Common.Web, :live_handler
 
-  alias ValueFlows.EconomicResource
   alias ValueFlows.EconomicResource.EconomicResources
 
   def handle_event("autocomplete", %{"value" => search}, socket),
@@ -19,7 +18,7 @@ defmodule ValueFlows.EconomicResource.LiveHandler do
 
   def handle_event(
         "select",
-        %{"id" => select_resource, "name" => name} = attrs,
+        %{"id" => select_resource, "name" => name},
         socket
       )
       when is_binary(select_resource) do

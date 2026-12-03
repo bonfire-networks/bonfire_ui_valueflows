@@ -26,7 +26,7 @@ defmodule ValueFlows.Knowledge.ResourceSpecification.LiveHandler do
            |> ResourceSpecifications.prepare_attrs()
            |> maybe_put(:image_id, uid(List.first(uploaded_media)))
            |> debug(),
-         %{valid?: true} = cs <- changeset(obj_attrs),
+         %{valid?: true} <- changeset(obj_attrs),
          {:ok, resource_spec} <-
            ResourceSpecifications.create(creator, obj_attrs) do
       # debug(resource_spec)
@@ -57,7 +57,7 @@ defmodule ValueFlows.Knowledge.ResourceSpecification.LiveHandler do
 
   def handle_event(
         "select",
-        %{"id" => select_resource_spec, "name" => name} = attrs,
+        %{"id" => select_resource_spec, "name" => name},
         socket
       )
       when is_binary(select_resource_spec) do

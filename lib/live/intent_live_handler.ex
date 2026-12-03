@@ -1,7 +1,6 @@
 defmodule ValueFlows.Planning.Intent.LiveHandler do
   use Bonfire.UI.Common.Web, :live_handler
 
-  alias ValueFlows.Planning.Intent
   alias ValueFlows.Planning.Intent.Intents
 
   @default_path "/?no_redirect_set"
@@ -141,7 +140,7 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
 
   def handle_event(
         "update:" <> what,
-        %{"field" => field, "id" => value, "context_id" => intent_id} = attrs,
+        %{"field" => field, "id" => value, "context_id" => intent_id},
         socket
       ) do
     update(what, intent_id, Map.put(%{}, field, value), socket)
@@ -173,7 +172,7 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
 
   def handle_event(
         "assign:select",
-        %{"id" => assign_to, "name" => name} = attrs,
+        %{"id" => assign_to, "name" => _name},
         %{assigns: %{intent: %{id: _} = intent}} = socket
       ) do
     assign_to(
@@ -185,7 +184,7 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
 
   def handle_event(
         "assign:select",
-        %{"id" => assign_to, "name" => name, "context_id" => intent_id} = attrs,
+        %{"id" => assign_to, "name" => _name, "context_id" => intent_id},
         socket
       ) do
     # debug(socket)
@@ -199,7 +198,7 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
 
   def handle_event(
         "assign:select",
-        %{"id" => assign_to, "name" => name, "context_id" => intent_id} = attrs,
+        %{"id" => assign_to, "name" => _name, "context_id" => intent_id},
         %{assigns: %{intent: %{id: intent_id}}} = socket
       ) do
     # debug(socket)
@@ -209,7 +208,7 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
 
   def handle_event(
         "assign:select",
-        %{"id" => assign_to, "field" => field, "context_id" => intent_id} = attrs,
+        %{"id" => assign_to, "field" => field, "context_id" => intent_id},
         socket
       ) do
     # debug(socket)
@@ -219,7 +218,7 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
 
   def handle_event(
         "assign:unset",
-        %{"field" => field, "context_id" => intent_id} = attrs,
+        %{"field" => field, "context_id" => intent_id},
         socket
       ) do
     # debug(socket)
@@ -270,19 +269,19 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
   def update_verb(verb) when is_atom(verb), do: verb
   def update_verb(_), do: :edit
 
-  def handle_param("search", %{"term" => term} = attrs, socket) do
+  def handle_param("search", %{"term" => term}, socket) do
     with {:ok, intents} <- Intents.many([:default, search: term]) do
       {:noreply, assign_global(socket, %{intents: intents})}
     end
   end
 
-  def handle_param("filter", %{"filter_by" => filters} = attrs, socket) do
+  def handle_param("filter", %{"filter_by" => filters}, socket) do
     with {:ok, intents} <- Intents.many([:default | filters]) do
       {:noreply, assign_global(socket, %{intents: intents})}
     end
   end
 
-  def handle_param("sort", %{"sort_by" => sort_key} = attrs, socket) do
+  def handle_param("sort", %{"sort_by" => sort_key}, socket) do
     with {:ok, intents} <-
            Intents.many([:default, order: String.to_existing_atom(sort_key)]) do
       {:noreply, assign_global(socket, %{intents: intents})}

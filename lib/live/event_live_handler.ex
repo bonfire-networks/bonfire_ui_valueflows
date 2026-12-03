@@ -26,7 +26,7 @@ defmodule ValueFlows.EconomicEvent.LiveHandler do
            |> prepare_attrs(creator)
            |> maybe_put(:resource_image_id, List.first(uploaded_media))
            |> debug("create_event_attrs"),
-         %{valid?: true} = cs <- changeset(obj_attrs),
+         %{valid?: true} <- changeset(obj_attrs),
          {:ok, event} <- EconomicEvents.create(creator, obj_attrs) do
       # debug(created: event)
 

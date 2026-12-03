@@ -11,7 +11,7 @@ defmodule Bonfire.UI.ValueFlows.SettingsLive do
 
   on_mount {LivePlugs, [Bonfire.UI.Me.LivePlugs.LoadCurrentUser]}
 
-  def mount(params, session, socket) do
+  def mount(_params, _session, socket) do
     settings_queries = settings_queries(socket)
 
     {:ok,

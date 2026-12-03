@@ -1,7 +1,6 @@
 defmodule Bonfire.UI.ValueFlows.CreateUnitForm do
   import Ecto.Changeset
   alias Bonfire.Quantify.Units
-  alias Bonfire.Quantify.Unit
   alias Bonfire.Common.Utils
 
   defstruct [:label, :symbol]

@@ -1,9 +1,7 @@
 defmodule Bonfire.UI.ValueFlows.AddLabelLive do
   use Bonfire.UI.Common.Web, :live_component
 
-  alias Bonfire.Tag
   alias Bonfire.UI.ValueFlows.CreateLabelLive
-  alias Bonfire.UI.ValueFlows.AddLabelLive
 
   def mount(socket) do
     {:ok,

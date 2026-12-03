@@ -1,6 +1,5 @@
 defmodule Bonfire.UI.ValueFlows.RuntimeConfig do
   use Bonfire.Common.Localise
-  alias Bonfire.Common.Utils
   use Bonfire.Common.E
 
   @behaviour Bonfire.Common.ConfigModule

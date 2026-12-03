@@ -1,6 +1,5 @@
 defmodule Bonfire.UI.ValueFlows.ProcessHeroLive do
   use Bonfire.UI.Common.Web, :stateless_component
-  alias Bonfire.Social.Likes
 
   prop process, :map
   prop showing_within, :atom, default: :process
