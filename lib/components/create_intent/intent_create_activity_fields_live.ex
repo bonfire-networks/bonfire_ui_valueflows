@@ -9,6 +9,7 @@ defmodule Bonfire.UI.ValueFlows.IntentCreateActivityFieldsLive do
   alias Bonfire.Geolocate.Geolocations
   use AbsintheClient, schema: Bonfire.API.GraphQL.Schema, action: [mode: :internal]
 
+  @impl true
   def mount(socket) do
     processes = all_processes(socket)
 
