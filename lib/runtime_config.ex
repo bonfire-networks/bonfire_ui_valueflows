@@ -21,8 +21,9 @@ defmodule Bonfire.UI.ValueFlows.RuntimeConfig do
          &Bonfire.UI.ValueFlows.Preview.EconomicEventLive.activity_component/1},
         {ValueFlows.EconomicResource, Bonfire.UI.ValueFlows.Preview.EconomicResourceLive},
         # TODO: choose between Task and other Intent types
-        {ValueFlows.Planning.Intent, Bonfire.UI.ValueFlows.Preview.IntentTaskLive},
-        {ValueFlows.Process, &Bonfire.UI.ValueFlows.Preview.ProcessListLive.activity_component/1}
+        {ValueFlows.Planning.Intent, Bonfire.UI.ValueFlows.Preview.IntentTaskLive}
+        # a Process is shown by divlab's list preview (`Bonfire.Divlab.Web.Preview.ListLive`), which renders the whole list page, where layouts such as kanban's board plug in; this entry won over it (team-docs `plans/kanban-pure-view.md`)
+        # {ValueFlows.Process, &Bonfire.UI.ValueFlows.Preview.ProcessListLive.activity_component/1}
       ],
       object_actions: [
         {ValueFlows.EconomicEvent,
