@@ -76,7 +76,7 @@ defmodule ValueFlows.EconomicEvent.LiveHandler do
     nil
   end
 
-  defp changeset(attrs \\ %{}) do
+  defp changeset(attrs) do
     EconomicEvent.validate_changeset(attrs)
   end
 end

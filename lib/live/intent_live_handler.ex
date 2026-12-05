@@ -196,15 +196,16 @@ defmodule ValueFlows.Planning.Intent.LiveHandler do
     )
   end
 
-  def handle_event(
-        "assign:select",
-        %{"id" => assign_to, "name" => _name, "context_id" => intent_id},
-        %{assigns: %{intent: %{id: intent_id}}} = socket
-      ) do
-    # debug(socket)
-
-    assign_to(assign_to, intent_id, socket)
-  end
+  # TODO: shadowed by the clause above, which matches the same params with any socket
+  # def handle_event(
+  #       "assign:select",
+  #       %{"id" => assign_to, "name" => _name, "context_id" => intent_id},
+  #       %{assigns: %{intent: %{id: intent_id}}} = socket
+  #     ) do
+  #   # debug(socket)
+  #
+  #   assign_to(assign_to, intent_id, socket)
+  # end
 
   def handle_event(
         "assign:select",
