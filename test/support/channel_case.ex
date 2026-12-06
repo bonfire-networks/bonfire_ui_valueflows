@@ -17,8 +17,6 @@ defmodule Bonfire.UI.ValueFlows.ChannelCase do
 
   use ExUnit.CaseTemplate
 
-  import Bonfire.UI.ValueFlows.Integration
-
   using do
     quote do
       # Import conveniences for testing with channels

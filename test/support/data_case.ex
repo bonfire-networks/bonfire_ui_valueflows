@@ -15,7 +15,6 @@ defmodule Bonfire.UI.ValueFlows.DataCase do
   """
 
   use ExUnit.CaseTemplate
-  import Bonfire.UI.ValueFlows.Integration
 
   using do
     quote do
