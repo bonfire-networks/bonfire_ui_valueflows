@@ -92,11 +92,17 @@ defmodule Bonfire.UI.ValueFlows.IntentCreateActivityFieldsLive do
   @graphql """
   {
     processes {
-      id
-      name
+      edges {
+        node {
+          id
+          name
+        }
+      }
     }
   }
   """
-  def processes(params \\ %{}, socket), do: liveql(socket, :processes, params)
+  def processes(params \\ %{}, socket),
+    do: Bonfire.API.GraphQL.connection_nodes(liveql(socket, :processes, params))
+
   def all_processes(socket), do: processes(socket)
 end

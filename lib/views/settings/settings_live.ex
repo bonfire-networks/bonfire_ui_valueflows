@@ -19,8 +19,10 @@ defmodule Bonfire.UI.ValueFlows.SettingsLive do
        socket,
        page_title: l("Settings"),
        all_units: e(settings_queries, :units_pages, :edges, []),
-       all_resources: e(settings_queries, :resource_specifications_pages, :edges, []),
-       all_value_calculations: e(settings_queries, :value_calculations_pages, :edges, []),
+       all_resources:
+         Bonfire.API.GraphQL.connection_nodes(e(settings_queries, :resource_specifications, nil)),
+       all_value_calculations:
+         Bonfire.API.GraphQL.connection_nodes(e(settings_queries, :value_calculations, nil)),
        actions: e(settings_queries, :actions, [])
      )}
   end
@@ -59,23 +61,27 @@ defmodule Bonfire.UI.ValueFlows.SettingsLive do
         id
         label
       }
-      resource_specifications_pages(limit: 100) {
+      resource_specifications(first: 100) {
         edges {
-          id
-          note
-          name
-          default_unit_of_effort {
-            label
+          node {
             id
+            note
+            name
+            default_unit_of_effort {
+              label
+              id
+            }
           }
         }
       }
-      value_calculations_pages(limit: 100) {
-         edges {
-          id
-          note
-          name
-         }
+      value_calculations(first: 100) {
+        edges {
+          node {
+            id
+            note
+            name
+          }
+        }
       }
     }
   """
