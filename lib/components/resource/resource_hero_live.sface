@@ -1,9 +1,9 @@
 <div class="flex p-4 space-x-4">
   <div
     class="w-32 h-32 bg-secondary rounded-lg"
-    style={"background-image: url(\"" <>
-      Media.image_url(@resource || e(@resource, :conforms_to, nil)) <>
-      "\")"}
+    style={if image_url = Media.image_url(@resource || e(@resource, :conforms_to, nil)),
+      do: "background-image: url(\"" <> image_url <> "\")",
+      else: ""}
   />
   <div class="flex-1">
     <div class="text-3xl font-bold text-base-content opacity-80">

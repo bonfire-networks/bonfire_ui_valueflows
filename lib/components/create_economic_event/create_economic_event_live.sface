@@ -1,4 +1,5 @@
 <Form
+  id={"economic_event_" <> @action}
   for={@changeset || ValueFlows.EconomicEvent.validate_changeset()}
   opts={autocomplete: "off"}
   submit="ValueFlows.EconomicEvent:create"
@@ -69,7 +70,8 @@
             </div> --}
             <div class="relative flex-1">
               <Bonfire.UI.Common.MultiselectLive
-                id="resource_conforms_to"
+                id={"resource_conforms_to_" <> @action}
+                context_id={@action}
                 preloaded_options={@resource_specifications_autocomplete}
                 selected_options={@resource_specification_selected}
                 label="Pick a type of resource..."
@@ -79,7 +81,7 @@
                 focus_event="ValueFlows.Knowledge.ResourceSpecification:autocomplete"
               />
 
-              <div id="event_quantity" phx-update="ignore" class="flex mt-3 space-x-2">
+              <div id={"event_quantity_" <> @action} phx-update="ignore" class="flex mt-3 space-x-2">
                 <Inputs for={:resource_quantity}>
                   <div class="w-20">
                     <Field
@@ -116,7 +118,7 @@
             </div>
           </div>
         </div>
-        <div id="resource_note" phx-update="ignore" class="mt-3">
+        <div id={"resource_note_" <> @action} phx-update="ignore" class="mt-3">
           <label class="block mt-2 text-sm text-base-content">{l("Add a resource description")}</label>
           <Field
             name={:resource_note}
@@ -133,7 +135,7 @@
       <div :if={@action not in ["produce", "raise"]} class="flex space-x-3">
         <div
           :if={@action in ["transfer", "consume", "lower"]}
-          id="event_quantity"
+          id={"event_quantity_" <> @action}
           phx-update="ignore"
           class="flex items-start space-x-2"
         >
@@ -161,7 +163,8 @@
 
         <div class="relative flex-1">
           <Bonfire.UI.Common.MultiselectLive
-            id="resource_inventoried_as"
+            id={"resource_inventoried_as_" <> @action}
+            context_id={@action}
             preloaded_options={@economic_resources_autocomplete}
             selected_options={@economic_resource_selected}
             label="Pick a resource..."
@@ -197,7 +200,7 @@
       />
     </div>
 
-    <div id="event_note" phx-update="ignore" class="mt-3">
+    <div id={"event_note_" <> @action} phx-update="ignore" class="mt-3">
       <Field name={:note} class="flex flex-col p-3 rounded-xl bg-base-200">
         <label class="block text-sm text-base-content">{l("Add an optional note about the event")}</label>
         <TextArea
@@ -209,7 +212,8 @@
 
     <div :if={@action in ["transfer", "produce", "raise"]} class="relative mt-3">
       <Bonfire.UI.Common.MultiselectLive
-        id="at_location"
+        id={"at_location_" <> @action}
+        context_id={@action}
         preloaded_options={@geolocation_autocomplete}
         selected_options={@geolocation_selected}
         label="Optionally indicate the location"

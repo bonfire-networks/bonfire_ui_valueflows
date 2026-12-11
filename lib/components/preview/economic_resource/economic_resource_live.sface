@@ -2,7 +2,9 @@
   <div
     :if={e(@object, :image, nil)}
     class="rounded-md bg-cover bg-no-repeat bg-center w-20 h-20"
-    style={"background-image: url('#{URI.encode(Media.image_url(@object.image))}')"}
+    style={if image_url = Media.image_url(@object.image),
+      do: "background-image: url('#{URI.encode(image_url)}')",
+      else: ""}
   />
   <div class="px-2">
     <div class="text-base-content text-base font-bold">

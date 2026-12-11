@@ -2,9 +2,9 @@
   <div class="flex p-3 bg-base-100 rounded shadow-md items-top">
     <div
       class="w-20 h-20 bg-secondary rounded-md"
-      style={"background-image: url(\"" <>
-        Media.image_url(@resource || e(@resource, :conforms_to, nil)) <>
-        "\")"}
+      style={if image_url = Media.image_url(@resource || e(@resource, :conforms_to, nil)),
+        do: "background-image: url(\"" <> image_url <> "\")",
+        else: ""}
     />
     <div class="ml-3">
       <div class="text-lg font-medium text-base-content opacity-80">{e(@resource, :name, "Unknown Resource")}</div>

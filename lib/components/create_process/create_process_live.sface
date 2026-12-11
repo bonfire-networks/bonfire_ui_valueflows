@@ -19,11 +19,13 @@
       submit="ValueFlows.Process:create"
       opts={autocomplete: "off"}
     >
+      {!-- TODO: with no `process_url` this redirects to `/process/<id>`, which has no route (404); redirect to the coordination list page (`/coordination/list/<id>`) or the process's own path where it has one --}
       <input name="redirect_after" value={e(@process_url, path(ValueFlows.Process))} type="hidden">
 
       <Bonfire.UI.Common.InputControlsLive
         composer_policy={@composer_policy}
         create_object_type={:process}
+        uploads={false}
         to_boundaries={@to_boundaries}
         to_circles={@to_circles}
         exclude_circles={@exclude_circles}
